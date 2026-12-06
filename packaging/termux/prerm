@@ -1,0 +1,3 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# Keep user projects, plugin data, marketplaces, and configuration on removal.
+exit 0

@@ -1,0 +1,25 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
+APP="$PREFIX/share/ovxcode"
+HOME_DIR="${HOME:-/data/data/com.termux/files/home}"
+DATA="$HOME_DIR/.local/share/ovxcode"
+VENV="$DATA/venv"
+mkdir -p "$DATA" "$HOME_DIR/.local/bin"
+if [[ ! -x "$VENV/bin/python" ]]; then
+  python -m venv "$VENV"
+fi
+"$VENV/bin/python" -m pip install -r "$APP/requirements.txt"
+cat > "$HOME_DIR/.local/bin/ovx" <<EOF
+#!$PREFIX/bin/bash
+export PYTHONPATH="$APP\${PYTHONPATH:+:\$PYTHONPATH}"
+exec "$VENV/bin/python" "$APP/run.py" "\$@"
+EOF
+chmod +x "$HOME_DIR/.local/bin/ovx"
+touch "$HOME_DIR/.bashrc"
+for rc in "$HOME_DIR/.bashrc" "$HOME_DIR/.zshrc"; do
+  if [[ -f "$rc" ]] && ! grep -Fq 'export PATH="$HOME/.local/bin:$PATH"' "$rc"; then
+    printf '\n# OVXCODE launcher\nexport PATH="$HOME/.local/bin:$PATH"\n' >> "$rc"
+  fi
+done
+exit 0

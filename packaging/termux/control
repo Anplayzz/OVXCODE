@@ -1,0 +1,11 @@
+Package: ovxcode
+Version: 3.2.0
+Architecture: all
+Maintainer: OVXCODE Project
+Section: devel
+Priority: optional
+Depends: bash, python, git
+Description: OVXCODE hybrid developer terminal and manual plugin runtime
+ A Termux developer terminal with a marketplace browser, plugin resource
+ inspection, project skill export, and explicit user-invoked script execution.
+ No AI model or paid AI API is included.
